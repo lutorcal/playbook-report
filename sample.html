@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Informe Corporativo de Kernels y Uptime</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+        body { font-family: 'Inter', sans-serif; margin: 40px; background: #f9fafb; color: #333; }
+        header { display: flex; align-items: center; border-bottom: 4px solid #b32222; padding-bottom: 15px; margin-bottom: 30px; }
+        header img { height: 70px; margin-right: 25px; }
+        h1 { color: #b32222; font-weight: 700; font-size: 2.4em; margin: 0; }
+        h2 { color: #7b1a1a; margin-top: 40px; font-weight: 600; border-bottom: 2px solid #b32222; padding-bottom: 5px; }
+        table { border-collapse: collapse; width: 95%; margin-top: 15px; margin-bottom: 40px; box-shadow: 0 2px 8px rgba(179,34,34,0.2); }
+        th, td { border: 1px solid #ddd; padding: 12px 15px; text-align: left; font-size: 0.95em; }
+        th { background-color: #f3c6c6; color: #6a0808; font-weight: 600; }
+        tr:nth-child(even) { background-color: #fff1f1; }
+        .yes { color: #155724; font-weight: 700; background-color: #d4edda; padding: 3px 7px; border-radius: 4px; }
+        .no { color: #721c24; font-weight: 700; background-color: #f8d7da; padding: 3px 7px; border-radius: 4px; }
+        .summary { background-color: #b32222; color: white; padding: 25px 35px; border-radius: 10px; box-shadow: 0 6px 15px rgba(179,34,34,0.6); margin-bottom: 40px; }
+        .summary h2 { margin-top: 0; font-size: 1.7em; }
+        .summary p { font-size: 1.1em; margin: 12px 0; }
+        hr { border: none; border-bottom: 1px solid #b32222; margin: 30px 0; width: 95%; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="https://via.placeholder.com/150x60?text=LOGO" alt="Logotipo Corporativo" />
+        <h1>Informe Corporativo: Kernels & Uptime</h1>
+    </header>
+
+    <div class="summary">
+        <h2>Resumen Global</h2>
+        <p><strong>Máquinas con el kernel más moderno en ejecución:</strong> 2</p>
+        <p><strong>Máquinas que NO ejecutan el kernel más moderno:</strong> 1</p>
+    </div>
+
+    <section>
+        <h2>Host: servidor-1</h2>
+        <p><strong>Kernel en ejecución:</strong> 5.15.0-91-generic</p>
+        <p><strong>Uptime (días):</strong> 12.34</p>
+        <p><strong>Kernels instalados:</strong></p>
+        <table>
+            <thead><tr><th>#</th><th>Kernel</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>5.15.0-91-generic</td></tr>
+                <tr><td>2</td><td>5.15.0-92-generic</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Kernel más moderno instalado:</strong> 5.15.0-92-generic</p>
+        <p><strong>¿Ejecutando el más reciente?</strong> <span class="no">No</span></p>
+    </section>
+    <hr />
+
+    <section>
+        <h2>Host: servidor-2</h2>
+        <p><strong>Kernel en ejecución:</strong> 5.15.0-92-generic</p>
+        <p><strong>Uptime (días):</strong> 30.12</p>
+        <p><strong>Kernels instalados:</strong></p>
+        <table>
+            <thead><tr><th>#</th><th>Kernel</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>5.15.0-91-generic</td></tr>
+                <tr><td>2</td><td>5.15.0-92-generic</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Kernel más moderno instalado:</strong> 5.15.0-92-generic</p>
+        <p><strong>¿Ejecutando el más reciente?</strong> <span class="yes">Sí</span></p>
+    </section>
+    <hr />
+
+    <section>
+        <h2>Host: servidor-3</h2>
+        <p><strong>Kernel en ejecución:</strong> 4.18.0-425.19.2.el8.x86_64</p>
+        <p><strong>Uptime (días):</strong> 45.67</p>
+        <p><strong>Kernels instalados:</strong></p>
+        <table>
+            <thead><tr><th>#</th><th>Kernel</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>4.18.0-372.26.1.el8.x86_64</td></tr>
+                <tr><td>2</td><td>4.18.0-425.19.2.el8.x86_64</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Kernel más moderno instalado:</strong> 4.18.0-425.19.2.el8.x86_64</p>
+        <p><strong>¿Ejecutando el más reciente?</strong> <span class="yes">Sí</span></p>
+    </section>
+</body>
+</html>

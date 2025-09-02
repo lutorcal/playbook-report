@@ -1,0 +1,5 @@
+kernel_report/
+├── playbook_kernel_info.yml
+├── inventario.ini
+├── generate_kernel_report.py
+├── template_kernel_report.html.j2

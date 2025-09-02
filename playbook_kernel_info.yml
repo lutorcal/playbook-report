@@ -1,0 +1,54 @@
+---
+- name: Recolectar información del kernel y uptime
+  hosts: all
+  gather_facts: yes
+  tasks:
+    - name: Obtener uptime en segundos (facto de Ansible)
+      set_fact:
+        uptime_days: "{{ (ansible_facts.uptime_seconds / 86400) | round(2) }}"
+
+- name: Generar data JSON con kernel y uptime
+  hosts: all
+  gather_facts: yes
+  vars:
+    kernel_results: []
+  tasks:
+    - name: Obtener kernel en ejecución
+      command: uname -r
+      register: running_kernel
+
+    - name: Obtener kernels instalados (Debian)
+      shell: dpkg --list | grep linux-image | awk '{print $2}'
+      register: installed_kernels_debian
+      when: ansible_facts['os_family'] == 'Debian'
+
+    - name: Obtener kernels instalados (RedHat)
+      shell: rpm -qa | grep '^kernel' | sort
+      register: installed_kernels_redhat
+      when: ansible_facts['os_family'] == 'RedHat'
+
+    - name: Crear lista de kernels instalados
+      set_fact:
+        installed_kernels: "{{ installed_kernels_debian.stdout_lines | default(installed_kernels_redhat.stdout_lines) }}"
+
+    - name: Crear entrada host
+      set_fact:
+        host_entry: {
+          "name": "{{ inventory_hostname }}",
+          "running_kernel": "{{ running_kernel.stdout }}",
+          "installed_kernels": {{ installed_kernels | to_json }},
+          "uptime_days": {{ uptime_days }}
+        }
+
+    - name: Agregar entrada al arreglo resultados
+      delegate_to: localhost
+      run_once: true
+      set_fact:
+        kernel_results: "{{ kernel_results | default([]) + [host_entry] }}"
+
+    - name: Guardar resultados en JSON
+      delegate_to: localhost
+      run_once: true
+      copy:
+        content: "{{ kernel_results | to_nice_json }}"
+        dest: "./data.json"
